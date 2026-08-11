@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TL;DR Core Open-Source Engine</title>
+    <style>
+        /* Minimal barebones visual separation for development testing */
+        .tab-view { display: none; margin-top: 20px; padding: 15px; border: 1px dashed #ccc; }
+        .view-visible { display: block; }
+        .tldr-badge { color: #00b4d8; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>TL;DR Engine Test Sandbox</h1>
+
+    <!-- RAW MULTI-TAB CONTROLLER -->
+    <nav id="coreTabSystem">
+        <button data-tab="pipeline">1. Pipeline (Long-Form)</button>
+        <button data-tab="livechat">2. Live Chat (Fast)</button>
+        <button data-tab="extensions">3. Extensions Configuration</button>
+    </nav>
+
+    <!-- TAB 1: ESSAY & FACT-CHECK DATA LAYER -->
+    <section id="view-pipeline" class="tab-view view-visible">
+        <h3>Pipeline Engine Node</h3>
+        
+        <!-- Simulate a raw user post submission -->
+        <div id="testPostContainer">
+            <p><strong>Author:</strong> u/TestYapper</p>
+            <p><strong>Analysis Metric:</strong> <span id="densityOutput">Processing...</span></p>
+            <div id="aiSummarySlot"></div>
+            <p><strong>Content Preview:</strong> <span id="contentOutput"></span></p>
+        </div>
+    </section>
+
+    <!-- TAB 2: LIVE CHAT & MEMORY OPTIMIZED PRESENCE LAYER -->
+    <section id="view-livechat" class="tab-view">
+        <h3>Real-Time Memory-Safe Stream</h3>
+        
+        <div style="display: flex; gap: 30px;">
+            <div id="rawChatBox" style="width: 70%; border: 1px solid #000; height: 150px; overflow-y: scroll; padding: 5px;">
+                <!-- Live entries append here dynamically -->
+            </div>
+            
+            <!-- CLIENT-SIDE LOCAL CACHE PRESENCE LIST -->
+            <div style="width: 25%;">
+                <strong>Local Presence Cache:</strong>
+                <ul id="clientPresenceList"></ul>
+            </div>
+        </div>
+
+        <input type="text" id="rawChatInput" placeholder="Type raw log data...">
+        <button id="sendRawChatBtn">Send</button>
+    </section>
+
+    <!-- TAB 3: EXTENSIONS PARSING GRID -->
+    <section id="view-extensions" class="tab-view">
+        <h3>JSON Extension Injector</h3>
+        <p>The framework evaluates raw script instructions through this channel pipeline.</p>
+        <pre id="activeExtensionSchema">Waiting for script activation...</pre>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
